@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxClarity — Your Complete Tax Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e44;
+    --navy-light: #243b55;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf7f0;
+    --white: #ffffff;
+    --red-irs: #c0392b;
+    --green: #1a6b3a;
+    --green-light: #27ae60;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --border: rgba(201,168,76,0.2);
+    --shadow: 0 8px 40px rgba(13,27,42,0.12);
+    --shadow-card: 0 4px 24px rgba(13,27,42,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 0 2rem;
+  }
+
+  .header-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--white);
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  nav { display: flex; align-items: center; gap: 0.2rem; }
+
+  nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  nav a:hover { color: var(--gold); background: rgba(201,168,76,0.1); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    font-weight: 600 !important;
+    margin-left: 0.5rem;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #1e3a5f 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 2rem 60px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    max-width: 1300px; margin: 0 auto;
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--gold-light);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem; line-height: 1.7;
+    margin-bottom: 2.5rem; max-width: 500px;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    font-weight: 700; font-size: 0.95rem;
+    padding: 0.85rem 2rem; border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.5); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-weight: 600; font-size: 0.95rem;
+    padding: 0.85rem 2rem; border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero cards */
+  .hero-cards { display: flex; flex-direction: column; gap: 1rem; }
+
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .hero-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(201,168,76,0.5);
+    transform: translateX(6px);
+  }
+
+  .hero-card-icon {
+    font-size: 2rem; min-width: 48px;
+    text-align: center;
+  }
+
+  .hero-card h3 {
+    color: var(--white); font-size: 0.95rem; font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-card p { color: rgba(255,255,255,0.55); font-size: 0.8rem; }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--gold);
+    padding: 1.2rem 2rem;
+  }
+
+  .stats-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: var(--navy);
+  }
+
+  .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--navy-mid); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 5rem 2rem; }
+
+  .section-inner { max-width: 1300px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800; color: var(--navy);
+    margin-bottom: 1rem; line-height: 1.2;
+  }
+
+  .section-subtitle {
+    color: var(--text-mid); font-size: 1rem; line-height: 1.7;
+    max-width: 600px; margin-bottom: 3rem;
+  }
+
+  /* ─── RETURN TYPES TABS ─── */
+  #returns { background: var(--white); }
+
+  .tabs-header {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2.5rem; border-bottom: 2px solid #e8e8e8;
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    padding: 0.7rem 1.4rem;
+    border: none; background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer; border-radius: 8px 8px 0 0;
+    transition: all 0.2s;
+    position: relative; bottom: -2px;
+    border-bottom: 3px solid transparent;
+  }
+
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .tab-btn:hover:not(.active) { color: var(--navy); background: var(--cream); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.35s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .return-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .concept-card {
+    background: var(--cream);
+    border: 1px solid #e8e4d8;
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+
+  .concept-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .concept-card:hover { border-color: var(--gold); box-shadow: var(--shadow-card); transform: translateY(-3px); }
+  .concept-card:hover::before { transform: scaleX(1); }
+
+  .card-icon-wrap {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+
+  .concept-card h3 {
+    font-size: 1rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .concept-card p {
+    font-size: 0.85rem; color: var(--text-mid); line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .irs-ref {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(192,57,43,0.08);
+    border: 1px solid rgba(192,57,43,0.2);
+    color: var(--red-irs);
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.25rem 0.6rem; border-radius: 5px;
+    text-decoration: none; transition: all 0.2s;
+  }
+
+  .irs-ref:hover { background: rgba(192,57,43,0.15); }
+
+  .irs-ref-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+
+  /* ─── NEWS SECTION ─── */
+  #news { background: var(--navy); }
+  #news .section-title { color: var(--white); }
+  #news .section-subtitle { color: rgba(255,255,255,0.6); }
+  #news .section-tag { color: var(--gold-light); }
+
+  .news-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .news-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.5rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+
+  .news-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-3px);
+  }
+
+  .news-tag {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+    margin-bottom: 1rem; display: inline-block;
+  }
+
+  .news-tag.individual { background: rgba(39,174,96,0.2); color: #6bcf8f; }
+  .news-tag.business { background: rgba(52,152,219,0.2); color: #7ec8e3; }
+  .news-tag.irs { background: rgba(192,57,43,0.2); color: #e87c72; }
+  .news-tag.trust { background: rgba(155,89,182,0.2); color: #c39bd3; }
+
+  .news-card h3 {
+    color: var(--white); font-size: 0.95rem; font-weight: 600;
+    margin-bottom: 0.5rem; line-height: 1.4;
+  }
+
+  .news-card p { color: rgba(255,255,255,0.55); font-size: 0.82rem; line-height: 1.6; }
+
+  .news-meta {
+    margin-top: 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.75rem; color: rgba(255,255,255,0.35);
+  }
+
+  .news-link {
+    color: var(--gold); text-decoration: none;
+    font-weight: 600; font-size: 0.78rem;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .news-link:hover { color: var(--gold-light); }
+
+  /* ─── QUICK REFERENCE ─── */
+  #reference { background: var(--cream); }
+
+  .ref-table-wrap {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid #e8e4d8;
+    margin-bottom: 2rem;
+  }
+
+  .ref-table-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .ref-table-header h3 {
+    color: var(--white); font-size: 1rem; font-weight: 700;
+  }
+
+  .ref-table-header .badge {
+    background: rgba(201,168,76,0.25); color: var(--gold-light);
+    font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem;
+    border-radius: 100px; border: 1px solid rgba(201,168,76,0.4);
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  th {
+    background: #f8f5ee;
+    padding: 0.85rem 1.2rem;
+    text-align: left; font-size: 0.8rem;
+    font-weight: 700; color: var(--navy);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    border-bottom: 2px solid #e8e4d8;
+  }
+
+  td {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid #f0ece2;
+    font-size: 0.85rem; color: var(--text-mid);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #faf7f0; }
+
+  td strong { color: var(--navy); font-weight: 600; }
+
+  td a {
+    color: var(--red-irs); text-decoration: none; font-weight: 600;
+    font-size: 0.78rem;
+  }
+
+  td a:hover { text-decoration: underline; }
+
+  .ref-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+
+  /* ─── CALCULATOR ─── */
+  #tools { background: var(--white); }
+
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .tool-card {
+    background: var(--cream);
+    border: 1px solid #e8e4d8;
+    border-radius: 14px; padding: 1.5rem;
+    text-align: center; transition: all 0.3s;
+  }
+
+  .tool-card:hover { border-color: var(--gold); box-shadow: var(--shadow-card); transform: translateY(-3px); }
+
+  .tool-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .tool-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+
+  .tool-card p { font-size: 0.82rem; color: var(--text-mid); margin-bottom: 1.2rem; line-height: 1.5; }
+
+  .btn-tool {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.8rem; font-weight: 600;
+    padding: 0.55rem 1.2rem; border-radius: 7px;
+    text-decoration: none; transition: all 0.2s;
+  }
+
+  .btn-tool:hover { background: var(--navy-mid); }
+
+  /* ─── CALC WIDGET ─── */
+  .calc-widget {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 20px; padding: 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+    color: var(--white); margin-top: 2rem;
+  }
+
+  .calc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 1.5rem; color: var(--gold-light);
+  }
+
+  .calc-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.7);
+    margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  .form-group select,
+  .form-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group select option { background: var(--navy-mid); }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--gold);
+  }
+
+  .calc-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); font-weight: 700; font-size: 0.95rem;
+    border: none; border-radius: 8px;
+    padding: 0.85rem; cursor: pointer;
+    transition: all 0.25s; margin-top: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+
+  .calc-result {
+    display: flex; flex-direction: column; gap: 1rem; justify-content: center;
+  }
+
+  .result-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px; padding: 1.2rem 1.5rem;
+  }
+
+  .result-label {
+    font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem;
+  }
+
+  .result-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.6rem; font-weight: 500; color: var(--gold-light);
+  }
+
+  .result-note { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.3rem; }
+
+  /* ─── RATES TABLE ─── */
+  #rates { background: var(--cream); }
+
+  .rates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .rate-bracket {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid #f0ece2;
+  }
+
+  .rate-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem; font-weight: 500;
+    color: var(--navy); min-width: 50px;
+  }
+
+  .rate-bar-wrap { flex: 1; }
+
+  .rate-bar-bg {
+    background: #e8e4d8; border-radius: 100px; height: 8px; overflow: hidden;
+  }
+
+  .rate-bar-fill {
+    height: 100%; border-radius: 100px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.8s ease;
+  }
+
+  .rate-range { font-size: 0.75rem; color: var(--text-light); margin-top: 0.25rem; }
+
+  /* ─── GLOSSARY ─── */
+  #glossary { background: var(--white); }
+
+  .glossary-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .glossary-card {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.2rem 1.2rem 1.4rem;
+    transition: all 0.2s;
+  }
+
+  .glossary-card:hover { box-shadow: var(--shadow-card); transform: translateX(4px); }
+
+  .glossary-card h4 {
+    font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem;
+  }
+
+  .glossary-card p {
+    font-size: 0.8rem; color: var(--text-mid); line-height: 1.6;
+  }
+
+  /* ─── DEADLINE TRACKER ─── */
+  #deadlines { background: var(--navy); }
+  #deadlines .section-title { color: var(--white); }
+  #deadlines .section-subtitle { color: rgba(255,255,255,0.6); }
+  #deadlines .section-tag { color: var(--gold-light); }
+
+  .deadline-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .deadline-item {
+    display: flex; align-items: center; gap: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 1rem 1.5rem;
+    transition: all 0.25s;
+  }
+
+  .deadline-item:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .deadline-date {
+    text-align: center; min-width: 70px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px; padding: 0.5rem 0.75rem;
+  }
+
+  .dl-month { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .dl-day { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--white); line-height: 1; }
+
+  .deadline-info { flex: 1; }
+  .deadline-info h4 { color: var(--white); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .deadline-info p { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+  .deadline-form-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; font-weight: 500;
+    background: rgba(201,168,76,0.1); color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.25rem 0.6rem; border-radius: 5px;
+  }
+
+  .dl-urgency {
+    width: 8px; height: 8px; border-radius: 100%;
+    flex-shrink: 0;
+  }
+  .dl-urgency.high { background: #e74c3c; box-shadow: 0 0 8px rgba(231,76,60,0.6); }
+  .dl-urgency.medium { background: #f39c12; box-shadow: 0 0 8px rgba(243,156,18,0.6); }
+  .dl-urgency.low { background: var(--green-light); box-shadow: 0 0 8px rgba(39,174,96,0.6); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 3rem 2rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+
+  .footer-brand p {
+    color: rgba(255,255,255,0.5); font-size: 0.85rem; line-height: 1.7;
+    margin-top: 1rem; max-width: 280px;
+  }
+
+  .footer-section h4 {
+    color: var(--gold); font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
+  }
+
+  .footer-section a {
+    display: block; color: rgba(255,255,255,0.55);
+    text-decoration: none; font-size: 0.85rem;
+    padding: 0.25rem 0; transition: color 0.2s;
+  }
+
+  .footer-section a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    max-width: 1300px; margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: rgba(255,255,255,0.35);
+  }
+
+  .disclaimer {
+    background: rgba(192,57,43,0.1);
+    border: 1px solid rgba(192,57,43,0.25);
+    border-radius: 10px; padding: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.6;
+  }
+
+  /* ─── SEARCH BAR ─── */
+  .search-wrap {
+    max-width: 600px; margin: 0 auto 3rem;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--white);
+    border: 2px solid #e8e4d8;
+    border-radius: 50px;
+    padding: 0.9rem 1.5rem 0.9rem 3.5rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    color: var(--navy); outline: none;
+    transition: border-color 0.2s;
+    box-shadow: var(--shadow-card);
+  }
+
+  .search-input:focus { border-color: var(--gold); }
+
+  .search-icon {
+    position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%);
+    color: var(--text-light); font-size: 1.1rem;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-cards { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .ref-grid { grid-template-columns: 1fr; }
+    .rates-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .calc-widget { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .deadline-item { flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ─── ACCORDION ─── */
+  .accordion-item {
+    border: 1px solid #e8e4d8;
+    border-radius: 10px; margin-bottom: 0.75rem; overflow: hidden;
+  }
+
+  .accordion-btn {
+    width: 100%; background: var(--white);
+    border: none; padding: 1.1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600; color: var(--navy);
+    text-align: left; transition: background 0.2s;
+  }
+
+  .accordion-btn:hover { background: var(--cream); }
+
+  .accordion-btn .chevron {
+    transition: transform 0.3s; font-size: 1.2rem; color: var(--gold);
+  }
+
+  .accordion-btn.open .chevron { transform: rotate(180deg); }
+
+  .accordion-body {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    background: var(--cream);
+  }
+
+  .accordion-body-inner {
+    padding: 1.2rem 1.5rem;
+    font-size: 0.85rem; color: var(--text-mid); line-height: 1.7;
+    border-top: 1px solid #e8e4d8;
+  }
+
+  /* Sticky top offset for anchor links */
+  :target { scroll-margin-top: 90px; }
+
+  /* ─── ARTICLES SECTION ─── */
+  #articles { background: var(--white); }
+
+  .articles-tabs-header {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2.5rem; border-bottom: 2px solid #e8e8e8;
+    padding-bottom: 0;
+  }
+
+  .article-tab-btn {
+    padding: 0.7rem 1.4rem;
+    border: none; background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer; border-radius: 8px 8px 0 0;
+    transition: all 0.2s;
+    position: relative; bottom: -2px;
+    border-bottom: 3px solid transparent;
+  }
+
+  .article-tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: var(--gold-pale); }
+  .article-tab-btn:hover:not(.active) { color: var(--navy); background: var(--cream); }
+
+  .article-tab-content { display: none; }
+  .article-tab-content.active { display: block; animation: fadeIn 0.35s ease; }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .article-card {
+    background: var(--cream);
+    border: 1px solid #e8e4d8;
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+
+  .article-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .article-card:hover { border-color: var(--gold); box-shadow: var(--shadow-card); transform: translateY(-3px); }
+  .article-card:hover::before { transform: scaleX(1); }
+
+  .article-card-category {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.7rem;
+    border-radius: 100px; display: inline-block; margin-bottom: 0.8rem;
+  }
+
+  .cat-individual { background: rgba(39,174,96,0.12); color: #1a6b3a; }
+  .cat-business { background: rgba(52,152,219,0.12); color: #1a5276; }
+  .cat-trust { background: rgba(155,89,182,0.12); color: #6c3483; }
+  .cat-gift { background: rgba(230,126,34,0.12); color: #784212; }
+  .cat-estate { background: rgba(192,57,43,0.12); color: #7b241c; }
+  .cat-general { background: rgba(201,168,76,0.15); color: #7d6608; }
+
+  .article-card h3 {
+    font-size: 1rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 0.5rem; line-height: 1.4;
+  }
+
+  .article-card-excerpt {
+    font-size: 0.84rem; color: var(--text-mid); line-height: 1.6;
+    margin-bottom: 1rem;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .article-card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.75rem; color: var(--text-light);
+  }
+
+  .article-read-btn {
+    color: var(--gold); font-weight: 600; font-size: 0.78rem;
+    background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 4px;
+    transition: color 0.2s; padding: 0;
+  }
+
+  .article-read-btn:hover { color: var(--navy); }
+
+  .articles-empty {
+    text-align: center; padding: 3rem 1rem;
+    color: var(--text-light); font-size: 0.95rem;
+  }
+
+  .articles-empty .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+
+  /* ─── ARTICLE FULL VIEW ─── */
+  .article-full-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(13,27,42,0.85);
+    backdrop-filter: blur(8px);
+    align-items: flex-start; justify-content: center;
+    padding: 2rem 1rem; overflow-y: auto;
+  }
+
+  .article-full-overlay.open { display: flex; }
+
+  .article-full-modal {
+    background: var(--white);
+    border-radius: 20px;
+    max-width: 820px; width: 100%;
+    padding: 3rem;
+    position: relative;
+    margin: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  }
+
+  .article-full-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--cream); border: 1px solid #e8e4d8;
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; cursor: pointer;
+    color: var(--text-mid); transition: all 0.2s;
+  }
+
+  .article-full-close:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+  .article-full-category {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.3rem 0.8rem;
+    border-radius: 100px; display: inline-block; margin-bottom: 1.2rem;
+  }
+
+  .article-full-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800; color: var(--navy); margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .article-full-meta {
+    font-size: 0.82rem; color: var(--text-light);
+    margin-bottom: 2rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e8e4d8;
+  }
+
+  .article-full-body {
+    font-size: 0.95rem; line-height: 1.85; color: var(--text-mid);
+    white-space: pre-wrap;
+  }
+
+  .article-full-body p { margin-bottom: 1rem; }
+
+  /* ─── ADMIN PANEL ─── */
+  .admin-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(10px);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+
+  .admin-overlay.open { display: flex; }
+
+  .admin-modal {
+    background: var(--white);
+    border-radius: 20px;
+    max-width: 780px; width: 100%;
+    max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .admin-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    padding: 1.8rem 2rem;
+    border-radius: 20px 20px 0 0;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .admin-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 1.4rem;
+  }
+
+  .admin-header h2 span { color: var(--gold); }
+
+  .admin-close-btn {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: white; font-size: 1.1rem;
+    transition: all 0.2s;
+  }
+
+  .admin-close-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+  .admin-body { padding: 2rem; }
+
+  .admin-section-title {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem; margin-top: 1.5rem;
+  }
+
+  .admin-section-title:first-child { margin-top: 0; }
+
+  .admin-form-group { margin-bottom: 1.2rem; }
+
+  .admin-label {
+    display: block; font-size: 0.82rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 0.4rem;
+  }
+
+  .admin-input, .admin-select, .admin-textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 2px solid #e8e4d8;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    color: var(--navy); outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+  }
+
+  .admin-textarea { min-height: 200px; resize: vertical; line-height: 1.7; }
+
+  .admin-btn-row { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+  .admin-btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); font-weight: 700; font-size: 0.9rem;
+    padding: 0.75rem 1.8rem; border-radius: 9px;
+    border: none; cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+  }
+
+  .admin-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.45); }
+
+  .admin-btn-secondary {
+    background: var(--cream); color: var(--navy);
+    font-weight: 600; font-size: 0.9rem;
+    padding: 0.75rem 1.8rem; border-radius: 9px;
+    border: 2px solid #e8e4d8; cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .admin-btn-secondary:hover { border-color: var(--navy); }
+
+  .admin-divider {
+    height: 1px; background: #e8e4d8; margin: 1.5rem 0;
+  }
+
+  /* Article list in admin */
+  .admin-article-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .admin-article-item {
+    background: var(--cream);
+    border: 1px solid #e8e4d8;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .admin-article-item:hover { border-color: var(--gold-light); }
+
+  .admin-article-info { flex: 1; min-width: 0; }
+
+  .admin-article-info h4 {
+    font-size: 0.88rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 0.2rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .admin-article-info span {
+    font-size: 0.75rem; color: var(--text-light);
+  }
+
+  .admin-article-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+
+  .admin-icon-btn {
+    background: var(--white); border: 1px solid #e8e4d8;
+    border-radius: 7px; width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .admin-icon-btn:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .admin-icon-btn.delete:hover { border-color: var(--red-irs); background: rgba(192,57,43,0.08); }
+
+  /* Login */
+  .login-form {
+    padding: 2.5rem 2rem;
+  }
+
+  .login-form p { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 1.5rem; }
+
+  /* Notifications */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 99999;
+    background: var(--navy);
+    color: white; font-size: 0.88rem; font-weight: 600;
+    padding: 1rem 1.5rem; border-radius: 12px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Nav admin link */
+  .nav-admin-btn {
+    background: rgba(201,168,76,0.15) !important;
+    color: var(--gold-light) !important;
+    border: 1px solid rgba(201,168,76,0.3) !important;
+    font-size: 0.8rem !important;
+  }
+
+  .nav-admin-btn:hover { background: rgba(201,168,76,0.25) !important; }
+
+  @media (max-width: 600px) {
+    .article-full-modal { padding: 1.5rem; }
+    .admin-body { padding: 1.2rem; }
+    .articles-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">⚖️</div>
+      <span class="logo-text">Tax<span>Clarity</span></span>
+    </a>
+    <nav>
+      <a href="#returns">Return Types</a>
+      <a href="#news">IRS News</a>
+      <a href="#reference">Publications</a>
+      <a href="#rates">Tax Rates</a>
+      <a href="#deadlines">Deadlines</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#tools" class="nav-cta">📊 Estimator</a>
+      <a href="#articles" style="margin-left:0.3rem;">✍️ Articles</a>
+      <a href="javascript:void(0)" onclick="openAdminPanel()" class="nav-admin-btn" style="margin-left:0.3rem; border-radius:6px; padding:0.4rem 0.8rem;">🔐 Admin</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">📋 Updated for Tax Year 2024–2025</div>
+      <h1>
+        Understand Every<br>Tax Rule,
+        <em>Simplified.</em>
+      </h1>
+      <p class="hero-desc">
+        Your complete reference for Individual, Business, Trust, Estate & Gift tax concepts — each explained in plain English with direct IRS Publication links and the latest news.
+      </p>
+      <div class="hero-btns">
+        <a href="#returns" class="btn-primary">🗂 Explore Return Types</a>
+        <a href="#tools" class="btn-outline">📊 Estimate My Tax</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-icon">👤</div>
+        <div>
+          <h3>Individual Returns (Form 1040)</h3>
+          <p>Wages, deductions, credits, AMT, NIIT & more</p>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🏢</div>
+        <div>
+          <h3>Business Returns (1120 / 1065 / 1120-S)</h3>
+          <p>C-Corp, S-Corp, Partnership, Sole Proprietor</p>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🏛️</div>
+        <div>
+          <h3>Trust & Estate (Form 1041)</h3>
+          <p>Fiduciary income, DNI, K-1 distributions</p>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🎁</div>
+        <div>
+          <h3>Gift & Estate Tax (709 / 706)</h3>
+          <p>Annual exclusion, lifetime exemption, GST</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Return Types Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">60+</div>
+      <div class="stat-label">Tax Concepts Explained</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">IRS Publications Linked</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2025</div>
+      <div class="stat-label">Current Tax Year</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── RETURN TYPES ─── -->
+<section id="returns">
+  <div class="section-inner">
+    <div class="section-tag">● Complete Coverage</div>
+    <h2 class="section-title">All Return Types — Explained</h2>
+    <p class="section-subtitle">Select a return type to explore key concepts, rules, and direct IRS publication references.</p>
+
+    <div class="tabs-header">
+      <button class="tab-btn active" onclick="switchTab('individual', this)">👤 Individual (1040)</button>
+      <button class="tab-btn" onclick="switchTab('business', this)">🏢 Business</button>
+      <button class="tab-btn" onclick="switchTab('partnership', this)">🤝 Partnership (1065)</button>
+      <button class="tab-btn" onclick="switchTab('scorp', this)">📈 S-Corp (1120-S)</button>
+      <button class="tab-btn" onclick="switchTab('trust', this)">🏛️ Trust & Estate (1041)</button>
+      <button class="tab-btn" onclick="switchTab('gift', this)">🎁 Gift Tax (709)</button>
+      <button class="tab-btn" onclick="switchTab('estate', this)">⚖️ Estate Tax (706)</button>
+    </div>
+
+    <!-- INDIVIDUAL -->
+    <div class="tab-content active" id="tab-individual">
+      <div class="return-grid">
+        <div class="concept-card">
+          <div class="card-icon-wrap">📊</div>
+          <h3>Standard vs. Itemized Deductions</h3>
+          <p>For 2024, the standard deduction is <strong>$14,600 (Single)</strong>, <strong>$29,200 (MFJ)</strong>, and <strong>$21,900 (HOH)</strong>. Itemize when your qualifying expenses exceed the standard amount.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p501" target="_blank">📘 Pub 501</a>
+            <a class="irs-ref" href="https://www.irs.gov/publications/p936" target="_blank">📘 Pub 936</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">💰</div>
+          <h3>Capital Gains & Losses</h3>
+          <p>Assets held &gt;12 months qualify for long-term rates: <strong>0%, 15%, or 20%</strong> based on income. Short-term gains are taxed as ordinary income. Net capital losses offset up to <strong>$3,000/year</strong>.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p550" target="_blank">📘 Pub 550</a>
+            <a class="irs-ref" href="https://www.irs.gov/publications/p544" target="_blank">📘 Pub 544</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏠</div>
+          <h3>Home Sale Exclusion (§121)</h3>
+          <p>Exclude up to <strong>$250,000</strong> (single) or <strong>$500,000</strong> (MFJ) of gain from a principal residence sale if ownership and use tests are met (2 of 5 years).</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p523" target="_blank">📘 Pub 523</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">⚡</div>
+          <h3>Alternative Minimum Tax (AMT)</h3>
+          <p>Parallel tax system that disallows certain deductions. 2024 exemption: <strong>$85,700 (single) / $133,300 (MFJ)</strong>. Phase-out begins at $609,350 / $1,218,700.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p6251" target="_blank">📘 Form 6251 Inst.</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🎓</div>
+          <h3>Education Tax Benefits</h3>
+          <p>American Opportunity Credit: up to <strong>$2,500/yr</strong> (first 4 years). Lifetime Learning Credit: up to <strong>$2,000/yr</strong>. Student loan interest deduction up to <strong>$2,500</strong>.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p970" target="_blank">📘 Pub 970</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">👶</div>
+          <h3>Child Tax Credit & EITC</h3>
+          <p>Child Tax Credit up to <strong>$2,000/child</strong> ($1,700 refundable in 2024). EITC is a refundable credit for low-to-moderate income taxpayers. Maximum EITC (3+ children): <strong>$7,830</strong> for 2024.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p596" target="_blank">📘 Pub 596</a>
+            <a class="irs-ref" href="https://www.irs.gov/publications/p972" target="_blank">📘 Pub 972</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏥</div>
+          <h3>Health Savings Account (HSA)</h3>
+          <p>Triple tax advantage: pre-tax contributions, tax-free growth, tax-free withdrawals for medical expenses. 2024 limits: <strong>$4,150 (self) / $8,300 (family)</strong>. Catch-up: +$1,000 if 55+.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p969" target="_blank">📘 Pub 969</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🌐</div>
+          <h3>Net Investment Income Tax (NIIT)</h3>
+          <p>A 3.8% surtax on the lesser of NII or MAGI over thresholds: <strong>$200,000 (single) / $250,000 (MFJ)</strong>. Applies to interest, dividends, capital gains, rental income.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p8960" target="_blank">📘 Form 8960 Inst.</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏦</div>
+          <h3>Retirement Account Contributions</h3>
+          <p>Traditional/Roth IRA: <strong>$7,000/yr</strong> (+$1,000 catch-up if 50+). 401(k) elective deferral: <strong>$23,000</strong> (+$7,500 catch-up). SEP-IRA: up to <strong>25% of comp or $69,000</strong>.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p590a" target="_blank">📘 Pub 590-A</a>
+            <a class="irs-ref" href="https://www.irs.gov/publications/p590b" target="_blank">📘 Pub 590-B</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSINESS (C-CORP) -->
+    <div class="tab-content" id="tab-business">
+      <div class="return-grid">
+        <div class="concept-card">
+          <div class="card-icon-wrap">📝</div>
+          <h3>Corporate Tax Rate (Form 1120)</h3>
+          <p>C-Corporations pay a flat <strong>21% federal corporate income tax</strong> on all taxable income. No graduated brackets since the TCJA 2017. State taxes apply separately.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p542" target="_blank">📘 Pub 542</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🔧</div>
+          <h3>Section 179 & Bonus Depreciation</h3>
+          <p>§179 expensing: up to <strong>$1,220,000</strong> in 2024 (phase-out at $3,050,000). Bonus depreciation: <strong>60%</strong> for 2024 (phasing down 20%/yr from 100% in 2022).</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p946" target="_blank">📘 Pub 946</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🔄</div>
+          <h3>Net Operating Losses (NOL)</h3>
+          <p>Post-TCJA, NOLs are <strong>carried forward indefinitely</strong> (no carryback for regular C-Corps) and can offset up to <strong>80%</strong> of taxable income per year.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p536" target="_blank">📘 Pub 536</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">💼</div>
+          <h3>Qualified Business Income (QBI) §199A</h3>
+          <p>Pass-through entity owners may deduct up to <strong>20% of QBI</strong>. Phase-in limits apply for specified service trades (SSTBs) above $383,900 (MFJ) for 2024.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p535" target="_blank">📘 Pub 535</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🌎</div>
+          <h3>R&D Tax Credit (§41)</h3>
+          <p>Credit of <strong>20% of qualified research expenses</strong> over base amount. Alternative simplified credit: 14% of QREs exceeding 50% of average prior 3-year QREs. Startups can use against payroll.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p6765" target="_blank">📘 Form 6765 Inst.</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📤</div>
+          <h3>Corporate Alternative Minimum Tax (CAMT)</h3>
+          <p>15% CAMT applies to corporations with average adjusted financial statement income over <strong>$1 billion</strong> (Inflation Reduction Act 2022). New for tax years after 2022.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p55b" target="_blank">📘 IRS CAMT Guidance</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏭</div>
+          <h3>Self-Employment Tax</h3>
+          <p>Sole proprietors/single-member LLCs pay SE tax of <strong>15.3%</strong> on net self-employment income up to $168,600 (2024 SS wage base), then <strong>2.9% Medicare</strong> above. Deduct 50% from AGI.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p334" target="_blank">📘 Pub 334</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📋</div>
+          <h3>Business Meals & Entertainment</h3>
+          <p>Business meals with clients/employees: <strong>50% deductible</strong>. Employee meals provided on premises for employer's convenience: <strong>50%</strong> (was 100% pre-2018). Entertainment: <strong>0% deductible</strong> post-TCJA.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p463" target="_blank">📘 Pub 463</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTNERSHIP -->
+    <div class="tab-content" id="tab-partnership">
+      <div class="return-grid">
+        <div class="concept-card">
+          <div class="card-icon-wrap">🤝</div>
+          <h3>Partnership Taxation Basics</h3>
+          <p>Partnerships are <strong>pass-through entities</strong>. The partnership files Form 1065 but pays no income tax. Income/losses flow to partners via Schedule K-1 based on partnership agreement allocations.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p541" target="_blank">📘 Pub 541</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">⚖️</div>
+          <h3>Partner's Basis Rules</h3>
+          <p>A partner's outside basis = initial investment + share of partnership liabilities + allocated income − distributions − allocated losses. <strong>Losses limited to partner's basis</strong>; excess is suspended.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p541" target="_blank">📘 Pub 541</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🔀</div>
+          <h3>Special Allocations (§704(b))</h3>
+          <p>Partnerships may allocate income/loss differently from ownership % if the allocation has "substantial economic effect." Must maintain capital accounts and liquidate in accordance with positive balances.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p541" target="_blank">📘 Pub 541</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📊</div>
+          <h3>Guaranteed Payments</h3>
+          <p>Payments to partners for services or use of capital without regard to partnership income. <strong>Deductible by partnership</strong>, included in partner's ordinary income. Subject to self-employment tax for general partners.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p541" target="_blank">📘 Pub 541</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏷️</div>
+          <h3>§754 Election & Step-Up</h3>
+          <p>A §754 election allows a partnership to adjust the basis of partnership assets upon a partner's sale of their interest or upon a partner's death, potentially providing tax benefits to the incoming partner.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p541" target="_blank">📘 Pub 541</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📤</div>
+          <h3>Partnership Distributions</h3>
+          <p>Current distributions reduce partner's basis (not below zero). <strong>Gain recognized</strong> only if cash distributed exceeds partner's basis. Liquidating distributions can trigger gain/loss recognition.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p541" target="_blank">📘 Pub 541</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S-CORP -->
+    <div class="tab-content" id="tab-scorp">
+      <div class="return-grid">
+        <div class="concept-card">
+          <div class="card-icon-wrap">📈</div>
+          <h3>S-Corporation Election</h3>
+          <p>S-Corps elect pass-through taxation (Form 2553). Must have ≤<strong>100 shareholders</strong>, only US citizens/resident aliens, one class of stock, and be a domestic corporation. File Form 1120-S annually.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p589" target="_blank">📘 Pub 589</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">💵</div>
+          <h3>Reasonable Compensation Rule</h3>
+          <p>Shareholder-employees <strong>must pay themselves reasonable W-2 wages</strong> before taking distributions. IRS scrutinizes below-market salaries; FICA avoidance on distributions is a common audit trigger.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p15a" target="_blank">📘 Pub 15-A</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">⚖️</div>
+          <h3>Shareholder Basis & At-Risk Rules</h3>
+          <p>S-Corp losses limited to shareholder's stock + debt basis. Unlike partnerships, <strong>entity-level debt does NOT increase shareholder basis</strong> unless shareholder directly loans to corporation.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p589" target="_blank">📘 Pub 589</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🔄</div>
+          <h3>Built-In Gains Tax (BIG)</h3>
+          <p>When a C-Corp converts to S-Corp, gains that existed at conversion date are subject to <strong>21% corporate tax</strong> if recognized within the <strong>5-year recognition period</strong>.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p589" target="_blank">📘 Pub 589</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📋</div>
+          <h3>AAA — Accumulated Adjustments Account</h3>
+          <p>Tracks post-1982 S-Corp earnings. Distributions from AAA are <strong>tax-free to shareholders</strong> (return of basis). Distributions exceeding AAA come from E&P (if former C-Corp) or are capital gain.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p589" target="_blank">📘 Pub 589</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUST & ESTATE -->
+    <div class="tab-content" id="tab-trust">
+      <div class="return-grid">
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏛️</div>
+          <h3>Distributable Net Income (DNI)</h3>
+          <p>DNI caps the deduction available to the trust/estate for distributions made and limits the income includible by beneficiaries. It preserves the character of income distributed to beneficiaries (ordinary, capital, tax-exempt).</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📊</div>
+          <h3>Trust Tax Rates (Compressed)</h3>
+          <p>Trust/estate income is taxed at the <strong>highest 37% bracket at just $15,200</strong> of taxable income (2024). This incentivizes distributing income to beneficiaries who may be in lower brackets.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🔀</div>
+          <h3>Grantor Trust Rules</h3>
+          <p>If the grantor retains certain powers (revocable trust, substitution power, etc.), trust income is taxed to the <strong>grantor personally</strong>, not the trust. Common for estate planning — IDGT, SLAT, QPRT structures.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📤</div>
+          <h3>Simple vs. Complex Trusts</h3>
+          <p><strong>Simple trust</strong>: required to distribute all income currently; no principal distributions; no charitable contributions. <strong>Complex trust</strong>: may accumulate income or make charitable/principal distributions.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">💰</div>
+          <h3>Estate Income in Respect of Decedent (IRD)</h3>
+          <p>Income the decedent was entitled to but had not received. IRD items (IRA distributions, deferred comp) are <strong>fully taxable to recipient</strong>. An IRD deduction offsets estate tax paid attributable to those items.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🎯</div>
+          <h3>Charitable Remainder Trust (CRT)</h3>
+          <p>Donor transfers assets; receives income stream for life/term (up to 20 yrs); remainder goes to charity. Partial charitable deduction at inception. Trust pays no tax; accumulated gains pass tax-free to charity.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p561" target="_blank">📘 Pub 561</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GIFT TAX -->
+    <div class="tab-content" id="tab-gift">
+      <div class="return-grid">
+        <div class="concept-card">
+          <div class="card-icon-wrap">🎁</div>
+          <h3>Annual Gift Tax Exclusion</h3>
+          <p>In 2024, you can give <strong>$18,000 per person per year</strong> ($36,000 for married couples via gift-splitting) without using lifetime exemption or filing Form 709. This amount is indexed for inflation.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p950" target="_blank">📘 Pub 950</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏆</div>
+          <h3>Lifetime Gift & Estate Exemption</h3>
+          <p>The unified credit allows <strong>$13,610,000 per person</strong> ($27,220,000 per couple) in 2024 tax-free gifts/estate. CAUTION: This sunsets to ~<strong>$7M on January 1, 2026</strong> unless Congress acts.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p950" target="_blank">📘 Pub 950</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏫</div>
+          <h3>Direct Exclusions (Tuition & Medical)</h3>
+          <p>Payments made <strong>directly to educational institutions</strong> for tuition or <strong>directly to medical providers</strong> are completely excluded from gift tax — no annual exclusion limit applies. Must pay directly.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p950" target="_blank">📘 Pub 950</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">👫</div>
+          <h3>Marital Deduction & Gift Splitting</h3>
+          <p>Gifts between US citizen spouses: <strong>unlimited marital deduction</strong>. Gift splitting allows married couples to treat gifts as made 50/50, effectively doubling annual exclusion to $36,000/recipient.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p950" target="_blank">📘 Pub 950</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🌐</div>
+          <h3>Generation-Skipping Transfer Tax (GST)</h3>
+          <p>Extra 40% tax on transfers to "skip persons" (grandchildren, etc.). 2024 GST exemption: <strong>$13,610,000</strong>. Transfers beyond the exemption are subject to both gift/estate tax AND GST tax.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p950" target="_blank">📘 Pub 950</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📉</div>
+          <h3>Valuation Discounts</h3>
+          <p>Minority interest and lack of marketability discounts (typically <strong>20–40%</strong>) can reduce the taxable value of gifted FLP/LLC interests. Requires qualified business valuation. IRS scrutinizes aggressively.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p561" target="_blank">📘 Pub 561</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTATE TAX -->
+    <div class="tab-content" id="tab-estate">
+      <div class="return-grid">
+        <div class="concept-card">
+          <div class="card-icon-wrap">⚖️</div>
+          <h3>Federal Estate Tax Overview</h3>
+          <p>Estate tax is imposed on transfer of taxable estate at death. Rate: <strong>18–40%</strong> on taxable estate. Unified credit shelters $13,610,000 (2024). File Form 706 within <strong>9 months</strong> of death (6-month extension available).</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📋</div>
+          <h3>Portability of Exemption (DSUE)</h3>
+          <p>Deceased Spousal Unused Exemption (DSUE): surviving spouse can "port" unused exemption. Must elect on timely filed Form 706 even if no tax due. DSUE is locked in at deceased spouse's death-year amount.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">📈</div>
+          <h3>Step-Up in Basis at Death (§1014)</h3>
+          <p>Inherited assets generally receive a <strong>stepped-up (or stepped-down) basis</strong> to fair market value at date of death, eliminating built-in gain. This is one of the most powerful tax benefits in estate planning.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🏠</div>
+          <h3>Special Use Valuation (§2032A)</h3>
+          <p>Farms and closely-held businesses may qualify for alternate valuation reducing estate value by up to <strong>$1,390,000 (2024)</strong>. Must meet strict material participation and continuation requirements for 10 years.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">💳</div>
+          <h3>Installment Payment of Estate Tax (§6166)</h3>
+          <p>If closely-held business exceeds 35% of adjusted gross estate, estate may elect to pay tax in <strong>installments over up to 14 years</strong>. First 4 years: interest-only. Favorable 2% rate on first $1.74M of tax (2024).</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-icon-wrap">🎗️</div>
+          <h3>Charitable Deductions from Estate</h3>
+          <p>Bequests to qualifying charities are <strong>fully deductible from taxable estate</strong> with no limitation. Charitable Lead Trusts (CLTs) and bequest planning can significantly reduce estate tax exposure.</p>
+          <div class="irs-ref-list">
+            <a class="irs-ref" href="https://www.irs.gov/publications/p559" target="_blank">📘 Pub 559</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LATEST NEWS ─── -->
+<section id="news">
+  <div class="section-inner">
+    <div class="section-tag">● Updated Regularly</div>
+    <h2 class="section-title">Latest IRS News & Tax Developments</h2>
+    <p class="section-subtitle">Key updates affecting 2024–2025 tax planning and compliance for all taxpayer types.</p>
+
+    <div class="news-grid">
+      <div class="news-card">
+        <span class="news-tag irs">IRS Alert</span>
+        <h3>2026 Exemption Sunset — Act Before Year End</h3>
+        <p>The TCJA lifetime exemption of $13.61M is set to drop to approximately $7M on Jan 1, 2026 unless Congress extends it. Estate planning attorneys urge large gifts in 2025 to lock in higher exemptions. IRS Notice 2018-76 confirmed no clawback for pre-sunset gifts.</p>
+        <div class="news-meta">
+          <span>Jan 2025</span>
+          <a class="news-link" href="https://www.irs.gov/newsroom" target="_blank">IRS.gov →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag individual">Individual</span>
+        <h3>2025 Inflation Adjustments Announced</h3>
+        <p>IRS Revenue Procedure 2024-40 released 2025 inflation adjustments: Standard deduction rises to $15,000 (single) / $30,000 (MFJ). Top bracket threshold increases to $626,350 (single). Annual gift exclusion: $19,000. IRA limit stays at $7,000.</p>
+        <div class="news-meta">
+          <span>Oct 2024</span>
+          <a class="news-link" href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2025" target="_blank">Read →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag business">Business</span>
+        <h3>Beneficial Ownership Reporting (BOI) Updates</h3>
+        <p>FinCEN's CTA BOI reporting requirements have faced ongoing legal challenges. Small businesses should monitor for updated compliance deadlines. Most domestic companies with &lt;$5M revenue and &lt;20 employees must report.</p>
+        <div class="news-meta">
+          <span>Early 2025</span>
+          <a class="news-link" href="https://www.fincen.gov/boi" target="_blank">FinCEN →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag individual">Individual</span>
+        <h3>Roth Catch-Up Contribution Change (SECURE 2.0)</h3>
+        <p>Starting 2026, workers aged 50+ earning over $145,000 must make catch-up contributions as Roth (after-tax). IRS delayed enforcement to 2026 to allow plan administrator preparation. Plan ahead for payroll system changes.</p>
+        <div class="news-meta">
+          <span>IRS Notice 2023-75</span>
+          <a class="news-link" href="https://www.irs.gov/retirement-plans/secure-20-act" target="_blank">SECURE 2.0 →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag trust">Trust & Estate</span>
+        <h3>IRS Scrutinizing SOGRAT & GRATs</h3>
+        <p>IRS announced increased audit focus on certain grantor retained annuity trust (GRAT) structures, particularly those with swap powers or unusual terms. Taxpayers using aggressive valuation discounts in FLP/FLLCs are also on notice.</p>
+        <div class="news-meta">
+          <span>2024</span>
+          <a class="news-link" href="https://www.irs.gov/newsroom" target="_blank">IRS.gov →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag business">Business</span>
+        <h3>ERC Claims Moratorium & Processing Updates</h3>
+        <p>IRS continues processing Employee Retention Credit claims from the moratorium period. High-risk claims face increased scrutiny. Voluntary disclosure program available for businesses that incorrectly claimed ERC. Third-party promoter penalties expanded.</p>
+        <div class="news-meta">
+          <span>Ongoing 2024–2025</span>
+          <a class="news-link" href="https://www.irs.gov/newsroom/employee-retention-credit" target="_blank">ERC Info →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag irs">IRS Alert</span>
+        <h3>Digital Assets — Form 1099-DA Requirement</h3>
+        <p>Starting 2025, digital asset brokers (crypto exchanges) must issue Form 1099-DA to customers and the IRS. This expands third-party reporting significantly. Taxpayers should ensure their crypto basis records are accurate.</p>
+        <div class="news-meta">
+          <span>TD 9936 — 2024</span>
+          <a class="news-link" href="https://www.irs.gov/businesses/small-businesses-self-employed/digital-assets" target="_blank">IRS Digital →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag individual">Individual</span>
+        <h3>RMD Age Change: Now 73 (SECURE 2.0)</h3>
+        <p>Required Minimum Distribution age increased to 73 for those who turned 72 after Dec 31, 2022, and will rise to 75 in 2033. Roth 401(k)s are now exempt from lifetime RMDs (effective 2024). Inherited IRA 10-year rule remains complex.</p>
+        <div class="news-meta">
+          <span>SECURE 2.0 Act</span>
+          <a class="news-link" href="https://www.irs.gov/retirement-plans/required-minimum-distributions" target="_blank">RMD Rules →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <span class="news-tag business">Business</span>
+        <h3>Corporate AMT (CAMT) — Proposed Regulations</h3>
+        <p>Treasury issued proposed regulations for the new 15% Corporate AMT under the Inflation Reduction Act. Applies to corporations with $1B+ average adjusted financial statement income. Complex interaction with regular tax and credits.</p>
+        <div class="news-meta">
+          <span>REG-112129-23</span>
+          <a class="news-link" href="https://www.irs.gov/newsroom/proposed-regulations-for-the-corporate-alternative-minimum-tax" target="_blank">Regulations →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── IRS PUBLICATIONS REFERENCE ─── -->
+<section id="reference">
+  <div class="section-inner">
+    <div class="section-tag">● Your IRS Library</div>
+    <h2 class="section-title">Key IRS Publications Reference</h2>
+    <p class="section-subtitle">The most important publications every tax preparer should bookmark, organized by return type.</p>
+
+    <div class="ref-grid">
+      <div>
+        <div class="ref-table-wrap">
+          <div class="ref-table-header">
+            <span style="font-size:1.3rem">👤</span>
+            <h3>Individual Returns</h3>
+            <span class="badge">Form 1040</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Publication</th>
+                <th>Topic</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pub 17</strong></td><td>Your Federal Income Tax (Individual)</td><td><a href="https://www.irs.gov/publications/p17" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 501</strong></td><td>Dependents, Standard Deduction, Filing Info</td><td><a href="https://www.irs.gov/publications/p501" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 502</strong></td><td>Medical & Dental Expenses</td><td><a href="https://www.irs.gov/publications/p502" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 503</strong></td><td>Child & Dependent Care Expenses</td><td><a href="https://www.irs.gov/publications/p503" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 523</strong></td><td>Selling Your Home</td><td><a href="https://www.irs.gov/publications/p523" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 550</strong></td><td>Investment Income & Expenses</td><td><a href="https://www.irs.gov/publications/p550" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 590-A/B</strong></td><td>IRAs — Contributions & Distributions</td><td><a href="https://www.irs.gov/publications/p590a" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 596</strong></td><td>Earned Income Credit (EITC)</td><td><a href="https://www.irs.gov/publications/p596" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 936</strong></td><td>Home Mortgage Interest Deduction</td><td><a href="https://www.irs.gov/publications/p936" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 970</strong></td><td>Tax Benefits for Education</td><td><a href="https://www.irs.gov/publications/p970" target="_blank">View →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ref-table-wrap">
+          <div class="ref-table-header">
+            <span style="font-size:1.3rem">🏢</span>
+            <h3>Business Returns</h3>
+            <span class="badge">1120 / Sch C</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Publication</th><th>Topic</th><th>Link</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pub 334</strong></td><td>Tax Guide for Small Business (Sch C)</td><td><a href="https://www.irs.gov/publications/p334" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 463</strong></td><td>Travel, Gift & Car Expenses</td><td><a href="https://www.irs.gov/publications/p463" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 535</strong></td><td>Business Expenses</td><td><a href="https://www.irs.gov/publications/p535" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 536</strong></td><td>Net Operating Losses</td><td><a href="https://www.irs.gov/publications/p536" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 542</strong></td><td>Corporations</td><td><a href="https://www.irs.gov/publications/p542" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 946</strong></td><td>How to Depreciate Property</td><td><a href="https://www.irs.gov/publications/p946" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 15-A</strong></td><td>Employer's Supplemental Tax Guide</td><td><a href="https://www.irs.gov/publications/p15a" target="_blank">View →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="ref-table-wrap">
+          <div class="ref-table-header">
+            <span style="font-size:1.3rem">🏛️</span>
+            <h3>Trusts, Estates & Gifts</h3>
+            <span class="badge">1041 / 706 / 709</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Publication</th><th>Topic</th><th>Link</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pub 559</strong></td><td>Survivors, Executors & Administrators</td><td><a href="https://www.irs.gov/publications/p559" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 950</strong></td><td>Introduction to Estate & Gift Taxes</td><td><a href="https://www.irs.gov/publications/p950" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 561</strong></td><td>Determining Value of Donated Property</td><td><a href="https://www.irs.gov/publications/p561" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Form 706 Inst.</strong></td><td>Estate Tax Return Instructions</td><td><a href="https://www.irs.gov/instructions/i706" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Form 709 Inst.</strong></td><td>Gift Tax Return Instructions</td><td><a href="https://www.irs.gov/instructions/i709" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Form 1041 Inst.</strong></td><td>Trust & Estate Return Instructions</td><td><a href="https://www.irs.gov/instructions/i1041" target="_blank">View →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ref-table-wrap">
+          <div class="ref-table-header">
+            <span style="font-size:1.3rem">🤝</span>
+            <h3>Partnership & S-Corp</h3>
+            <span class="badge">1065 / 1120-S</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Publication</th><th>Topic</th><th>Link</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pub 541</strong></td><td>Partnerships</td><td><a href="https://www.irs.gov/publications/p541" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Pub 589</strong></td><td>Tax Information on S-Corporations</td><td><a href="https://www.irs.gov/publications/p589" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Form 1065 Inst.</strong></td><td>Partnership Return Instructions</td><td><a href="https://www.irs.gov/instructions/i1065" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Form 1120-S Inst.</strong></td><td>S-Corporation Return Instructions</td><td><a href="https://www.irs.gov/instructions/i1120s" target="_blank">View →</a></td></tr>
+              <tr><td><strong>Schedule K-1 (1065)</strong></td><td>Partner's Share of Income</td><td><a href="https://www.irs.gov/forms-pubs/about-schedule-k-1-form-1065" target="_blank">View →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TAX RATES ─── -->
+<section id="rates">
+  <div class="section-inner">
+    <div class="section-tag">● 2024 Tax Year</div>
+    <h2 class="section-title">Federal Tax Rates at a Glance</h2>
+    <p class="section-subtitle">Quick reference for 2024 federal income tax brackets, capital gains rates, and other key rates.</p>
+
+    <div class="rates-grid">
+      <div>
+        <div class="ref-table-wrap">
+          <div class="ref-table-header">
+            <span style="font-size:1.1rem">👤</span>
+            <h3>2024 Individual Brackets (Single)</h3>
+          </div>
+          <div class="rate-bracket"><span class="rate-pct">10%</span><div class="rate-bar-wrap"><div class="rate-bar-bg"><div class="rate-bar-fill" style="width:10%"></div></div><div class="rate-range">Up to $11,600</div></div></div>
+          <div class="rate-bracket"><span class="rate-pct">12%</span><div class="rate-bar-wrap"><div class="rate-bar-bg"><div class="rate-bar-fill" style="width:20%"></div></div><div class="rate-range">$11,601 – $47,150</div></div></div>
+          <div class="rate-bracket"><span class="rate-pct">22%</span><div class="rate-bar-wrap"><div class="rate-bar-bg"><div class="rate-bar-fill" style="width:34%"></div></div><div class="rate-range">$47,151 – $100,525</div></div></div>
+          <div class="rate-bracket"><span class="rate-pct">24%</span><div class="rate-bar-wrap"><div class="rate-bar-bg"><div class="rate-bar-fill" style="width:46%"></div></div><div class="rate-range">$100,526 – $191,950</div></div></div>
+          <div class="rate-bracket"><span class="rate-pct">32%</span><div class="rate-bar-wrap"><div class="rate-bar-bg"><div class="rate-bar-fill" style="width:60%"></div></div><div class="rate-range">$191,951 – $243,725</div></div></div>
+          <div class="rate-bracket"><span class="rate-pct">35%</span><div class="rate-bar-wrap"><div class="rate-bar-bg"><div class="rate-bar-fill" style="width:80%"></div></div><div class="rate-range">$243,726 – $609,350</div></div></div>
+          <div class="rate-bracket"><span class="rate-pct">37%</span><div class="rate-bar-wrap"><div class="rate-bar-bg"><div class="rate-bar-fill" style="width:100%"></div></div><div class="rate-range">Over $609,350</div></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ref-table-wrap">
+          <div class="ref-table-header">
+            <span style="font-size:1.1rem">💹</span>
+            <h3>Key Rates — Quick Reference</h3>
+          </div>
+          <table>
+            <thead><tr><th>Rate Type</th><th>Rate / Amount</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Long-term Capital Gains (0%)</strong></td><td>Up to $47,025 (Single)</td></tr>
+              <tr><td><strong>Long-term Capital Gains (15%)</strong></td><td>$47,026 – $518,900 (Single)</td></tr>
+              <tr><td><strong>Long-term Capital Gains (20%)</strong></td><td>Over $518,900 (Single)</td></tr>
+              <tr><td><strong>Net Investment Income Tax</strong></td><td>3.8% on NII above threshold</td></tr>
+              <tr><td><strong>Corporate Tax Rate</strong></td><td>Flat 21%</td></tr>
+              <tr><td><strong>Self-Employment Tax</strong></td><td>15.3% (up to SS wage base)</td></tr>
+              <tr><td><strong>Estate & Gift Tax (top)</strong></td><td>40%</td></tr>
+              <tr><td><strong>Trust Top Rate</strong></td><td>37% at $15,200</td></tr>
+              <tr><td><strong>Social Security Wage Base</strong></td><td>$168,600 (2024)</td></tr>
+              <tr><td><strong>Medicare FICA</strong></td><td>2.9% (no cap; 0.9% add'l HI)</td></tr>
+              <tr><td><strong>Qualified Dividends (top)</strong></td><td>20% + 3.8% NIIT</td></tr>
+              <tr><td><strong>Section 1250 Unrecaptured</strong></td><td>25% max rate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ESTIMATOR TOOL ─── -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-tag">● Interactive Tool</div>
+    <h2 class="section-title">Quick Tax Estimator</h2>
+    <p class="section-subtitle">Get a rough estimate of your federal tax liability. Not a substitute for professional tax advice.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">🧮</div>
+        <h3>Withholding Calculator</h3>
+        <p>Check if you're withholding the right amount from your paycheck to avoid penalties or a surprise tax bill.</p>
+        <a class="btn-tool" href="https://www.irs.gov/individuals/tax-withholding-estimator" target="_blank">IRS Estimator →</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">💼</div>
+        <h3>Business Tax Planner</h3>
+        <p>Estimate quarterly estimated tax payments, compare entity structures, and plan for QBI deduction eligibility.</p>
+        <a class="btn-tool" href="https://www.irs.gov/self-employed" target="_blank">Self-Employed →</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">📅</div>
+        <h3>Penalty Calculator</h3>
+        <p>Estimate underpayment penalties for estimated tax. Safe harbor: pay 100% of prior year tax (110% if AGI &gt;$150K).</p>
+        <a class="btn-tool" href="https://www.irs.gov/payments/underpayment-of-estimated-tax-by-individuals" target="_blank">Penalty Rules →</a>
+      </div>
+    </div>
+
+    <div class="calc-widget">
+      <div>
+        <div class="calc-title">📊 Federal Income Tax Estimator (2024)</div>
+        <div class="calc-form">
+          <div class="form-group">
+            <label>Filing Status</label>
+            <select id="filingStatus" onchange="calcTax()">
+              <option value="single">Single</option>
+              <option value="mfj">Married Filing Jointly</option>
+              <option value="hoh">Head of Household</option>
+              <option value="mfs">Married Filing Separately</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Gross Income ($)</label>
+            <input type="number" id="grossIncome" placeholder="e.g. 85000" oninput="calcTax()" value="85000">
+          </div>
+          <div class="form-group">
+            <label>Deduction Type</label>
+            <select id="deductionType" onchange="calcTax()">
+              <option value="standard">Standard Deduction</option>
+              <option value="itemized">Itemized Deductions</option>
+            </select>
+          </div>
+          <div class="form-group" id="itemizedGroup" style="display:none">
+            <label>Itemized Deduction Amount ($)</label>
+            <input type="number" id="itemizedAmt" placeholder="e.g. 35000" oninput="calcTax()" value="0">
+          </div>
+          <div class="form-group">
+            <label>Number of Dependents</label>
+            <input type="number" id="dependents" placeholder="0" oninput="calcTax()" value="0" min="0" max="20">
+          </div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="result-box">
+          <div class="result-label">Estimated Taxable Income</div>
+          <div class="result-value" id="taxableIncome">$70,400</div>
+          <div class="result-note">After standard deduction</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Estimated Federal Tax</div>
+          <div class="result-value" id="fedTax">$11,228</div>
+          <div class="result-note">Before credits</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">After Child Tax Credit</div>
+          <div class="result-value" id="taxAfterCredit">$11,228</div>
+          <div class="result-note">Up to $2,000 per qualifying child</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Effective Tax Rate</div>
+          <div class="result-value" id="effectiveRate">13.2%</div>
+          <div class="result-note">Federal income tax ÷ gross income</div>
+        </div>
+        <p style="font-size:0.7rem;color:rgba(255,255,255,0.3);line-height:1.5;">⚠️ Rough estimate only. Does not include SE tax, NIIT, AMT, state tax, or all credits. Consult a CPA for accurate planning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEADLINES ─── -->
+<section id="deadlines">
+  <div class="section-inner">
+    <div class="section-tag">● 2025 Calendar</div>
+    <h2 class="section-title">Key Tax Deadlines — 2025</h2>
+    <p class="section-subtitle">Never miss a filing or payment deadline. Red = high urgency, Yellow = approaching.</p>
+
+    <div class="deadline-list">
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Jan</div><div class="dl-day">15</div></div>
+        <div class="deadline-info"><h4>Q4 2024 Estimated Tax Payment</h4><p>Final quarterly estimated tax for self-employed individuals and others who pay quarterly.</p></div>
+        <span class="deadline-form-tag">Form 1040-ES</span>
+        <div class="dl-urgency low"></div>
+      </div>
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Mar</div><div class="dl-day">17</div></div>
+        <div class="deadline-info"><h4>Partnership & S-Corp Returns Due</h4><p>Form 1065 (Partnerships) and Form 1120-S (S-Corps) original deadline.</p></div>
+        <span class="deadline-form-tag">1065 / 1120-S</span>
+        <div class="dl-urgency medium"></div>
+      </div>
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Apr</div><div class="dl-day">15</div></div>
+        <div class="deadline-info"><h4>Individual & C-Corp Returns + FBAR</h4><p>Form 1040 (individuals), Form 1120 (C-corps), FBAR (FinCEN 114), and Q1 2025 estimated payments.</p></div>
+        <span class="deadline-form-tag">1040 / 1120 / FBAR</span>
+        <div class="dl-urgency high"></div>
+      </div>
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Apr</div><div class="dl-day">15</div></div>
+        <div class="deadline-info"><h4>IRA Contributions Deadline</h4><p>Last day to make 2024 IRA and HSA contributions (Traditional, Roth, SEP-IRA for self-employed without extension).</p></div>
+        <span class="deadline-form-tag">Form 5498</span>
+        <div class="dl-urgency high"></div>
+      </div>
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Jun</div><div class="dl-day">16</div></div>
+        <div class="deadline-info"><h4>Q2 Estimated Tax Payment</h4><p>Second quarterly estimated tax payment for 2025. Note: covers April 1 – May 31.</p></div>
+        <span class="deadline-form-tag">Form 1040-ES</span>
+        <div class="dl-urgency low"></div>
+      </div>
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Sep</div><div class="dl-day">15</div></div>
+        <div class="deadline-info"><h4>Extended Partnership / S-Corp Deadline</h4><p>6-month extended deadline for Forms 1065 and 1120-S. Also Q3 estimated tax payment due.</p></div>
+        <span class="deadline-form-tag">1065 ext / 1120-S ext</span>
+        <div class="dl-urgency medium"></div>
+      </div>
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Oct</div><div class="dl-day">15</div></div>
+        <div class="deadline-info"><h4>Extended Individual Returns Due</h4><p>Final extended deadline for Form 1040. Also extended deadline for Trust/Estate (Form 1041) returns.</p></div>
+        <span class="deadline-form-tag">1040 ext / 1041 ext</span>
+        <div class="dl-urgency medium"></div>
+      </div>
+      <div class="deadline-item">
+        <div class="deadline-date"><div class="dl-month">Dec</div><div class="dl-day">31</div></div>
+        <div class="deadline-info"><h4>Year-End Planning Deadline</h4><p>Last day for charitable donations, Roth conversions, tax-loss harvesting, RMDs, and business equipment purchases for §179 expensing.</p></div>
+        <span class="deadline-form-tag">Year-End Action</span>
+        <div class="dl-urgency low"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GLOSSARY ─── -->
+<section id="glossary">
+  <div class="section-inner">
+    <div class="section-tag">● Plain English Definitions</div>
+    <h2 class="section-title">Tax Glossary</h2>
+    <p class="section-subtitle">Common tax terms explained simply — no jargon.</p>
+
+    <div style="margin-bottom:2rem;">
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          📌 What is Adjusted Gross Income (AGI)?
+          <span class="chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            AGI is your total gross income minus specific "above-the-line" deductions such as IRA contributions, student loan interest, alimony (pre-2019), and half of SE tax. AGI is the starting point for calculating many phase-outs and limitations. Modified AGI (MAGI) adds back certain deductions for specific purposes.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          📌 What is a Pass-Through Entity?
+          <span class="chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            A pass-through entity does not pay corporate-level income tax. Instead, income, deductions, and credits "pass through" to the owners' individual tax returns. Examples: S-Corporations, Partnerships, LLCs (unless taxed as C-Corp), and Sole Proprietorships.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          📌 What is a Step-Up in Basis?
+          <span class="chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            When you inherit an asset, its tax basis is "stepped up" to the fair market value at the date of death (or alternate valuation date). This eliminates the built-in capital gains that accumulated during the decedent's lifetime. Example: Stock purchased for $10,000 worth $500,000 at death → inherited basis is $500,000, no capital gains if sold immediately.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          📌 What is the Kiddie Tax?
+          <span class="chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            The Kiddie Tax applies to unearned income (interest, dividends, capital gains) of children under 19 (or under 24 if full-time students). Unearned income above $2,500 (2024) is taxed at the parent's marginal rate, preventing the shifting of investment income to children in lower brackets.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          📌 What are Passive Activity Loss (PAL) Rules?
+          <span class="chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            §469 limits deduction of losses from passive activities (rental real estate, limited partnerships, businesses where you don't materially participate) to the amount of passive income. Suspended losses carry forward and are released when you dispose of the activity. Real estate professionals (750+ hours/year) may avoid passive classification.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          📌 What is the Wash Sale Rule?
+          <span class="chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            You cannot deduct a capital loss if you buy a "substantially identical" security within 30 days before or after the sale (61-day window total). The disallowed loss is added to the basis of the repurchased security. Applies to stocks, bonds, and options. Does NOT currently apply to cryptocurrency.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          📌 What is a Qualified Opportunity Zone (QOZ)?
+          <span class="chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Investors can defer (and partially exclude) capital gains by reinvesting proceeds into Qualified Opportunity Funds within 180 days. If held for 10+ years, appreciation in the QOF itself is permanently excluded from tax. QOZ investments must be in designated low-income census tracts.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glossary-grid">
+      <div class="glossary-card"><h4>Basis</h4><p>Your cost in an asset for tax purposes. Determines gain/loss on sale. Includes purchase price + improvements − depreciation taken.</p></div>
+      <div class="glossary-card"><h4>At-Risk Rules §465</h4><p>Limits loss deductions to amounts actually at risk (cash invested + personally liable debt). Prevents tax shelters.</p></div>
+      <div class="glossary-card"><h4>Recapture (§1245/§1250)</h4><p>Depreciation claimed on sold property may be "recaptured" as ordinary income (§1245) or at 25% rate for real property (§1250).</p></div>
+      <div class="glossary-card"><h4>Like-Kind Exchange §1031</h4><p>Swap real property for real property of equal or greater value, deferring capital gain. Must use qualified intermediary; 45-day ID / 180-day closing rules apply.</p></div>
+      <div class="glossary-card"><h4>QTIP Trust</h4><p>Qualified Terminable Interest Property trust. Provides income to surviving spouse; corpus goes to other beneficiaries. Qualifies for marital deduction.</p></div>
+      <div class="glossary-card"><h4>QCD — Qualified Charitable Distribution</h4><p>IRA owners 70½+ can donate up to $105,000 (2024) directly to charity, satisfying RMD without recognizing income.</p></div>
+      <div class="glossary-card"><h4>FBAR</h4><p>Report of Foreign Bank and Financial Accounts. Required when aggregate foreign accounts exceed $10,000 at any time during the year. Filed with FinCEN, not IRS.</p></div>
+      <div class="glossary-card"><h4>Form K-1</h4><p>Reports each partner's/shareholder's/beneficiary's share of income, deductions, and credits from partnerships, S-Corps, trusts, and estates.</p></div>
+      <div class="glossary-card"><h4>PFIC — Passive Foreign Investment Company</h4><p>Foreign corporation generating mostly passive income. Subject to punitive tax treatment unless QEF or mark-to-market elections made. Affects foreign mutual fund holders.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ARTICLES SECTION ─── -->
+<section id="articles">
+  <div class="section-inner">
+    <div class="section-tag">● Expert Insights</div>
+    <h2 class="section-title">Tax Articles & Guides</h2>
+    <p class="section-subtitle">In-depth articles on tax topics for every situation — tap a category to browse.</p>
+
+    <div class="articles-tabs-header">
+      <button class="article-tab-btn active" onclick="switchArticleTab('all', this)">📋 All Articles</button>
+      <button class="article-tab-btn" onclick="switchArticleTab('individual', this)">👤 Individuals</button>
+      <button class="article-tab-btn" onclick="switchArticleTab('business', this)">🏢 Business</button>
+      <button class="article-tab-btn" onclick="switchArticleTab('trust', this)">🏛️ Trust & Estate</button>
+      <button class="article-tab-btn" onclick="switchArticleTab('gift', this)">🎁 Gift Tax</button>
+      <button class="article-tab-btn" onclick="switchArticleTab('estate', this)">⚖️ Estate Tax</button>
+      <button class="article-tab-btn" onclick="switchArticleTab('general', this)">💡 General</button>
+    </div>
+
+    <div id="articles-container">
+      <!-- Articles rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── ARTICLE FULL VIEW OVERLAY ─── -->
+<div class="article-full-overlay" id="articleFullOverlay" onclick="closeArticleFull(event)">
+  <div class="article-full-modal">
+    <button class="article-full-close" onclick="closeArticleFullDirect()">✕</button>
+    <span class="article-full-category" id="articleFullCat"></span>
+    <h1 class="article-full-title" id="articleFullTitle"></h1>
+    <div class="article-full-meta" id="articleFullMeta"></div>
+    <div class="article-full-body" id="articleFullBody"></div>
+  </div>
+</div>
+
+<!-- ─── ADMIN PANEL OVERLAY ─── -->
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdminIfBg(event)">
+  <div class="admin-modal" id="adminModal">
+
+    <!-- LOGIN VIEW -->
+    <div id="adminLoginView">
+      <div class="admin-header">
+        <h2>🔐 Admin <span>Login</span></h2>
+        <button class="admin-close-btn" onclick="closeAdmin()">✕</button>
+      </div>
+      <div class="login-form">
+        <p>Enter your admin password to manage articles. Only you can add, edit, or delete articles.</p>
+        <div class="admin-form-group">
+          <label class="admin-label">Password</label>
+          <input type="password" class="admin-input" id="adminPasswordInput" placeholder="Enter password…" onkeydown="if(event.key==='Enter') checkAdminLogin()">
+        </div>
+        <div class="admin-btn-row">
+          <button class="admin-btn-primary" onclick="checkAdminLogin()">🔓 Login</button>
+          <button class="admin-btn-secondary" onclick="closeAdmin()">Cancel</button>
+        </div>
+        <p style="margin-top:1.2rem; font-size:0.78rem; color:var(--text-light);">
+          💡 Default password: <strong>taxclarity2025</strong> — change it in the settings below after logging in.
+        </p>
+        <div style="margin-top:1.2rem; padding:1rem; background:#fff7ed; border:1px solid #fcd34d; border-radius:10px;">
+          <p style="font-size:0.78rem; color:#92400e; margin-bottom:0.6rem;">🔑 <strong>Forgot your password?</strong> Click below to reset it back to the default: <strong>taxclarity2025</strong></p>
+          <button class="admin-btn-secondary" onclick="emergencyReset()" style="font-size:0.8rem; padding:0.5rem 1rem;">🔄 Reset Password to Default</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN ADMIN VIEW -->
+    <div id="adminMainView" style="display:none;">
+      <div class="admin-header">
+        <h2>✍️ Article <span>Manager</span></h2>
+        <button class="admin-close-btn" onclick="closeAdmin()">✕</button>
+      </div>
+      <div class="admin-body">
+
+        <!-- WRITE / EDIT FORM -->
+        <div id="adminFormSection">
+          <div class="admin-section-title" id="formModeLabel">📝 Write New Article</div>
+          <div class="admin-form-group">
+            <label class="admin-label">Article Title *</label>
+            <input type="text" class="admin-input" id="articleTitle" placeholder="e.g. How to Maximize Your Standard Deduction in 2025">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Category *</label>
+            <select class="admin-select" id="articleCategory">
+              <option value="">— Select Category —</option>
+              <option value="individual">👤 Individuals</option>
+              <option value="business">🏢 Business</option>
+              <option value="trust">🏛️ Trust & Estate</option>
+              <option value="gift">🎁 Gift Tax</option>
+              <option value="estate">⚖️ Estate Tax</option>
+              <option value="general">💡 General</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Short Summary (shown on card) *</label>
+            <input type="text" class="admin-input" id="articleSummary" placeholder="2–3 sentence overview visible in the article card">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Full Article Content *</label>
+            <textarea class="admin-textarea" id="articleBody" placeholder="Write your full article here. Use blank lines between paragraphs for easy reading."></textarea>
+          </div>
+          <div class="admin-btn-row">
+            <button class="admin-btn-primary" id="saveArticleBtn" onclick="saveArticle()">💾 Publish Article</button>
+            <button class="admin-btn-secondary" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">✕ Cancel Edit</button>
+            <button class="admin-btn-secondary" onclick="clearForm()">🗑 Clear Form</button>
+          </div>
+        </div>
+
+        <div class="admin-divider"></div>
+
+        <!-- EXISTING ARTICLES -->
+        <div class="admin-section-title">📚 All Published Articles (<span id="articleCountBadge">0</span>)</div>
+        <div id="adminArticleList" class="admin-article-list">
+          <p style="font-size:0.85rem; color:var(--text-light);">No articles yet. Write your first one above!</p>
+        </div>
+
+        <div class="admin-divider"></div>
+
+        <!-- CHANGE PASSWORD -->
+        <div class="admin-section-title">🔒 Change Password</div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:flex-end;">
+          <div style="flex:1; min-width:180px;">
+            <label class="admin-label">New Password</label>
+            <input type="password" class="admin-input" id="newPasswordInput" placeholder="Enter new password">
+          </div>
+          <button class="admin-btn-secondary" onclick="changePassword()" style="margin-bottom:0; height:44px;">Save Password</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ─── FOOTER ─── -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom:0.5rem;display:inline-flex">
+        <div class="logo-icon">⚖️</div>
+        <span class="logo-text" style="margin-left:10px;">Tax<span>Clarity</span></span>
+      </a>
+      <p>A comprehensive tax reference tool for individuals, businesses, trusts, estates, and gifts — with plain-English explanations and direct IRS publication links.</p>
+      <div class="disclaimer">
+        ⚠️ <strong>Disclaimer:</strong> TaxClarity is an educational reference only. Nothing here constitutes professional tax, legal, or financial advice. Tax laws change frequently. Always consult a licensed CPA, EA, or tax attorney for your specific situation.
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Return Types</h4>
+      <a href="#returns">Individual (Form 1040)</a>
+      <a href="#returns">C-Corporation (1120)</a>
+      <a href="#returns">Partnership (1065)</a>
+      <a href="#returns">S-Corporation (1120-S)</a>
+      <a href="#returns">Trust & Estate (1041)</a>
+      <a href="#returns">Gift Tax (709)</a>
+      <a href="#returns">Estate Tax (706)</a>
+    </div>
+    <div class="footer-section">
+      <h4>Resources</h4>
+      <a href="https://www.irs.gov" target="_blank">IRS.gov</a>
+      <a href="https://www.irs.gov/newsroom" target="_blank">IRS Newsroom</a>
+      <a href="https://www.irs.gov/publications" target="_blank">All IRS Publications</a>
+      <a href="https://www.taxinterp.com" target="_blank">Tax Code (IRC)</a>
+      <a href="https://www.uscourts.gov/court-locator/tax-courts" target="_blank">Tax Court</a>
+    </div>
+    <div class="footer-section">
+      <h4>Tools</h4>
+      <a href="#tools">Tax Estimator</a>
+      <a href="#rates">Tax Rate Tables</a>
+      <a href="#deadlines">Filing Deadlines</a>
+      <a href="#glossary">Tax Glossary</a>
+      <a href="https://www.irs.gov/filing/where-to-file-tax-returns-addresses-listed-by-return-type" target="_blank">Where to File</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TaxClarity — Educational Reference Tool</span>
+    <span>For reference purposes only. Not affiliated with the IRS.</span>
+  </div>
+</footer>
+
+<script>
+  // ─── TAB SWITCHING ───
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ─── ACCORDION ───
+  function toggleAccordion(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.accordion-btn.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  // ─── ITEMIZED TOGGLE ───
+  document.getElementById('deductionType').addEventListener('change', function() {
+    document.getElementById('itemizedGroup').style.display = this.value === 'itemized' ? 'block' : 'none';
+    calcTax();
+  });
+
+  // ─── TAX CALCULATOR ───
+  const BRACKETS_2024 = {
+    single:  [[11600,0.10],[47150,0.12],[100525,0.22],[191950,0.24],[243725,0.32],[609350,0.35],[Infinity,0.37]],
+    mfj:     [[23200,0.10],[94300,0.12],[201050,0.22],[383900,0.24],[487450,0.32],[731200,0.35],[Infinity,0.37]],
+    hoh:     [[16550,0.10],[63100,0.12],[100500,0.22],[191950,0.24],[243700,0.32],[609350,0.35],[Infinity,0.37]],
+    mfs:     [[11600,0.10],[47150,0.12],[100525,0.22],[191950,0.24],[243725,0.32],[365600,0.35],[Infinity,0.37]]
+  };
+  const STD_DED = { single:14600, mfj:29200, hoh:21900, mfs:14600 };
+
+  function calcTax() {
+    const status = document.getElementById('filingStatus').value;
+    const gross = parseFloat(document.getElementById('grossIncome').value) || 0;
+    const deductionType = document.getElementById('deductionType').value;
+    const itemized = parseFloat(document.getElementById('itemizedAmt').value) || 0;
+    const dependents = parseInt(document.getElementById('dependents').value) || 0;
+
+    const deduction = deductionType === 'itemized' ? Math.max(itemized, STD_DED[status]) : STD_DED[status];
+    const taxable = Math.max(0, gross - deduction);
+
+    let tax = 0, prev = 0;
+    const brackets = BRACKETS_2024[status];
+    for (let [limit, rate] of brackets) {
+      if (taxable <= prev) break;
+      const chunk = Math.min(taxable - prev, limit - prev);
+      tax += chunk * rate;
+      prev = limit;
+      if (taxable <= limit) break;
+    }
+
+    const ctc = Math.min(dependents * 2000, tax);
+    const taxAfterCredit = Math.max(0, tax - ctc);
+    const effectiveRate = gross > 0 ? (tax / gross * 100).toFixed(1) : '0.0';
+
+    document.getElementById('taxableIncome').textContent = '$' + Math.round(taxable).toLocaleString();
+    document.getElementById('fedTax').textContent = '$' + Math.round(tax).toLocaleString();
+    document.getElementById('taxAfterCredit').textContent = '$' + Math.round(taxAfterCredit).toLocaleString();
+    document.getElementById('effectiveRate').textContent = effectiveRate + '%';
+  }
+
+  calcTax();
+
+  // ─── SCROLL ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.concept-card, .news-card, .tool-card, .deadline-item, .glossary-card').forEach(el => {
+    el.classList.add('fade-up');
+    observer.observe(el);
+  });
+
+  // ─────────────────────────────────────────────────────────
+  // ARTICLE MANAGEMENT SYSTEM
+  // ─────────────────────────────────────────────────────────
+
+  const STORAGE_KEY = 'taxclarity_articles';
+  const PASS_KEY = 'taxclarity_admin_pass';
+  const DEFAULT_PASS = 'taxclarity2025';
+
+  // Category display helpers
+  const CAT_LABELS = {
+    individual: '👤 Individual',
+    business: '🏢 Business',
+    trust: '🏛️ Trust & Estate',
+    gift: '🎁 Gift Tax',
+    estate: '⚖️ Estate Tax',
+    general: '💡 General'
+  };
+
+  const CAT_CLASS = {
+    individual: 'cat-individual',
+    business: 'cat-business',
+    trust: 'cat-trust',
+    gift: 'cat-gift',
+    estate: 'cat-estate',
+    general: 'cat-general'
+  };
+
+  // ─── DATA LAYER ───
+  function getArticles() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e) { return []; }
+  }
+
+  function saveArticles(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+
+  function getPassword() {
+    return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+  }
+
+  // ─── ARTICLE TABS ───
+  let currentArticleTab = 'all';
+
+  function switchArticleTab(cat, btn) {
+    currentArticleTab = cat;
+    document.querySelectorAll('.article-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderArticles();
+  }
+
+  // ─── RENDER PUBLIC ARTICLES ───
+  function renderArticles() {
+    const all = getArticles();
+    const filtered = currentArticleTab === 'all' ? all : all.filter(a => a.category === currentArticleTab);
+    const container = document.getElementById('articles-container');
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="articles-empty">
+          <div class="empty-icon">📄</div>
+          <p>${currentArticleTab === 'all' ? 'No articles have been published yet.' : 'No articles in this category yet.'}</p>
+        </div>`;
+      return;
+    }
+
+    const cards = filtered.map(a => `
+      <div class="article-card" onclick="openArticle('${a.id}')">
+        <span class="article-card-category ${CAT_CLASS[a.category] || 'cat-general'}">${CAT_LABELS[a.category] || a.category}</span>
+        <h3>${escHtml(a.title)}</h3>
+        <p class="article-card-excerpt">${escHtml(a.summary)}</p>
+        <div class="article-card-meta">
+          <span>📅 ${a.date}</span>
+          <button class="article-read-btn">Read Article →</button>
+        </div>
+      </div>`).join('');
+
+    container.innerHTML = `<div class="articles-grid">${cards}</div>`;
+  }
+
+  // ─── OPEN FULL ARTICLE ───
+  function openArticle(id) {
+    const a = getArticles().find(x => x.id === id);
+    if (!a) return;
+
+    document.getElementById('articleFullCat').textContent = CAT_LABELS[a.category] || a.category;
+    document.getElementById('articleFullCat').className = 'article-full-category ' + (CAT_CLASS[a.category] || 'cat-general');
+    document.getElementById('articleFullTitle').textContent = a.title;
+    document.getElementById('articleFullMeta').textContent = '📅 Published: ' + a.date;
+    document.getElementById('articleFullBody').textContent = a.body;
+
+    document.getElementById('articleFullOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeArticleFull(e) {
+    if (e.target === document.getElementById('articleFullOverlay')) closeArticleFullDirect();
+  }
+
+  function closeArticleFullDirect() {
+    document.getElementById('articleFullOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ─── ADMIN PANEL ───
+  let adminLoggedIn = false;
+  let editingId = null;
+
+  function openAdminPanel() {
+    adminLoggedIn = false;
+    document.getElementById('adminLoginView').style.display = '';
+    document.getElementById('adminMainView').style.display = 'none';
+    document.getElementById('adminPasswordInput').value = '';
+    document.getElementById('adminOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('adminPasswordInput').focus(), 300);
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    editingId = null;
+  }
+
+  function closeAdminIfBg(e) {
+    if (e.target === document.getElementById('adminOverlay')) closeAdmin();
+  }
+
+  function checkAdminLogin() {
+    const input = document.getElementById('adminPasswordInput').value;
+    if (input === getPassword()) {
+      adminLoggedIn = true;
+      document.getElementById('adminLoginView').style.display = 'none';
+      document.getElementById('adminMainView').style.display = '';
+      refreshAdminList();
+      showToast('✅ Logged in successfully!');
+    } else {
+      showToast('❌ Incorrect password. Please try again.', true);
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminPasswordInput').focus();
+    }
+  }
+
+  function refreshAdminList() {
+    const articles = getArticles();
+    const countEl = document.getElementById('articleCountBadge');
+    countEl.textContent = articles.length;
+
+    const list = document.getElementById('adminArticleList');
+    if (articles.length === 0) {
+      list.innerHTML = '<p style="font-size:0.85rem; color:var(--text-light);">No articles yet. Write your first one above!</p>';
+      return;
+    }
+
+    list.innerHTML = articles.map(a => `
+      <div class="admin-article-item">
+        <div class="admin-article-info">
+          <h4>${escHtml(a.title)}</h4>
+          <span>${CAT_LABELS[a.category] || a.category} · ${a.date}</span>
+        </div>
+        <div class="admin-article-actions">
+          <button class="admin-icon-btn" title="Edit" onclick="startEdit('${a.id}')">✏️</button>
+          <button class="admin-icon-btn delete" title="Delete" onclick="deleteArticle('${a.id}')">🗑️</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // ─── SAVE / EDIT ARTICLE ───
+  function saveArticle() {
+    if (!adminLoggedIn) return;
+
+    const title = document.getElementById('articleTitle').value.trim();
+    const category = document.getElementById('articleCategory').value;
+    const summary = document.getElementById('articleSummary').value.trim();
+    const body = document.getElementById('articleBody').value.trim();
+
+    if (!title || !category || !summary || !body) {
+      showToast('⚠️ Please fill in all fields before publishing.', true);
+      return;
+    }
+
+    const articles = getArticles();
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+    if (editingId) {
+      const idx = articles.findIndex(a => a.id === editingId);
+      if (idx !== -1) {
+        articles[idx] = { ...articles[idx], title, category, summary, body, editedDate: dateStr };
+        saveArticles(articles);
+        showToast('✅ Article updated successfully!');
+      }
+      cancelEdit();
+    } else {
+      const newArticle = {
+        id: 'art_' + Date.now(),
+        title, category, summary, body,
+        date: dateStr
+      };
+      articles.unshift(newArticle);
+      saveArticles(articles);
+      showToast('🎉 Article published successfully!');
+      clearForm();
+    }
+
+    refreshAdminList();
+    renderArticles();
+  }
+
+  function startEdit(id) {
+    const a = getArticles().find(x => x.id === id);
+    if (!a) return;
+
+    editingId = id;
+    document.getElementById('articleTitle').value = a.title;
+    document.getElementById('articleCategory').value = a.category;
+    document.getElementById('articleSummary').value = a.summary;
+    document.getElementById('articleBody').value = a.body;
+
+    document.getElementById('formModeLabel').textContent = '✏️ Editing Article';
+    document.getElementById('saveArticleBtn').textContent = '💾 Update Article';
+    document.getElementById('cancelEditBtn').style.display = '';
+
+    document.getElementById('adminModal').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    clearForm();
+    document.getElementById('formModeLabel').textContent = '📝 Write New Article';
+    document.getElementById('saveArticleBtn').textContent = '💾 Publish Article';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+  }
+
+  function clearForm() {
+    document.getElementById('articleTitle').value = '';
+    document.getElementById('articleCategory').value = '';
+    document.getElementById('articleSummary').value = '';
+    document.getElementById('articleBody').value = '';
+  }
+
+  function deleteArticle(id) {
+    if (!confirm('Delete this article? This cannot be undone.')) return;
+    const articles = getArticles().filter(a => a.id !== id);
+    saveArticles(articles);
+    refreshAdminList();
+    renderArticles();
+    showToast('🗑 Article deleted.');
+  }
+
+  // ─── EMERGENCY RESET ───
+  function emergencyReset() {
+    localStorage.removeItem(PASS_KEY);
+    document.getElementById('adminPasswordInput').value = '';
+    showToast('✅ Password reset! Use: taxclarity2025');
+    setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+  }
+
+  // ─── CHANGE PASSWORD ───
+  function changePassword() {
+    const newPass = document.getElementById('newPasswordInput').value.trim();
+    if (!newPass || newPass.length < 6) {
+      showToast('⚠️ Password must be at least 6 characters.', true);
+      return;
+    }
+    localStorage.setItem(PASS_KEY, newPass);
+    document.getElementById('newPasswordInput').value = '';
+    showToast('🔒 Password updated successfully!');
+  }
+
+  // ─── TOAST NOTIFICATION ───
+  function showToast(msg, isError) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.borderLeftColor = isError ? 'var(--red-irs)' : 'var(--gold)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ─── UTILITY ───
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ─── INIT ───
+  renderArticles();
+</script>
+
+</body>
+</html>
